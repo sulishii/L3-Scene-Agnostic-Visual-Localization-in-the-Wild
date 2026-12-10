@@ -9,11 +9,14 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="L³: Scene-Agnostic Visual Localization in the Wild">
   <meta property="og:description" content="Visual localization without per-scene training or a prebuilt 3D map.">
-  <meta property="og:image" content="https://sulishii.github.io/L3-Scene-Agnostic-Visual-Localization-in-the-Wild/assets/teaser.png">
+  <meta property="og:image" content="https://sulishii.github.io/L3-Scene-Agnostic-Visual-Localization-in-the-Wild/assets/teaser.png?v=paper-20261211">
   <link rel="canonical" href="https://sulishii.github.io/L3-Scene-Agnostic-Visual-Localization-in-the-Wild/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=page-v2">
+  <link rel="stylesheet" href="assets/viewer.css?v=page-v2">
   <script src="assets/main.js" defer></script>
+  <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js"}}</script>
+  <script type="module" src="assets/viewer-boot.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#abstract">Skip to content</a>
@@ -31,18 +34,19 @@
         <li>Muhua Zhu<sup>1</sup></li>
         <li>Yifei Xue<sup>1</sup></li>
         <li>Tie Ji<sup>1,*</sup></li>
-        <li>Yizhen Lao<sup>1,2,*</sup></li>
+        <li><a href="https://yizhenlao.github.io/" target="_blank" rel="noopener noreferrer">Yizhen Lao</a><sup>1,2,*</sup></li>
       </ul>
       <div class="affiliations">
         <p><sup>1</sup> Hunan University</p>
         <p><sup>2</sup> Lushan Laboratory, Yuelushan Center for Industrial Innovation</p>
       </div>
       <p class="corresponding">* Corresponding authors</p>
+      <p class="venue">AAAI 2027</p>
 
       <nav class="resources" aria-label="Paper resources">
-        <a class="resource-button" href="https://arxiv.org/abs/2603.07937v1" target="_blank" rel="noopener noreferrer">
+        <a class="resource-button" href="assets/paper.pdf" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M8 12h8M8 16h6"/></svg>
-          <span>Paper <span class="button-note">(arXiv v1 · older version)</span></span>
+          <span>Paper</span>
         </a>
         <a class="resource-button" href="assets/supplementary.pdf" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h11v14H8zM5 7H3v14h12v-2M11 7h5M11 11h5"/></svg>
@@ -68,8 +72,8 @@
       <div class="container">
         <h2 id="overview-heading">Scene-Agnostic Visual Localization</h2>
         <figure>
-          <a class="figure-link" href="assets/teaser.png" target="_blank" rel="noopener noreferrer" aria-label="Open the scene-specific versus scene-agnostic overview at full resolution">
-            <img src="assets/teaser.png" width="2344" height="686" alt="Scene-specific methods prepare a scene representation offline; L³ estimates the query pose through online coarse localization and pose refinement.">
+          <a class="figure-link" href="assets/teaser.png?v=paper-20261211" target="_blank" rel="noopener noreferrer" aria-label="Open the scene-specific versus scene-agnostic overview at full resolution">
+            <img src="assets/teaser.png?v=paper-20261211" width="2520" height="738" alt="Scene-specific methods prepare a scene representation offline; L³ estimates the query pose through online coarse localization and pose refinement.">
           </a>
           <figcaption>Scene-specific methods require extensive per-scene offline preprocessing, such as reconstruction, 3DGS, or network training. L<sup>3</sup> estimates the pose through feed-forward coarse localization and PnP refinement, generalizing to novel scenes without a prebuilt 3D map.</figcaption>
         </figure>
@@ -80,8 +84,8 @@
       <div class="container">
         <h2 id="method-heading">Method Overview</h2>
         <figure>
-          <a class="figure-link" href="assets/method.png" target="_blank" rel="noopener noreferrer" aria-label="Open the L³ method diagram at full resolution">
-            <img src="assets/method.png" width="2335" height="758" loading="lazy" decoding="async" alt="L³ processes a query and posed reference images with a feed-forward reconstruction network, recovers metric scale from geometry and reference trajectories, and refines the query pose with structure-only BA and PnP.">
+          <a class="figure-link" href="assets/method.png?v=paper-20261211" target="_blank" rel="noopener noreferrer" aria-label="Open the L³ method diagram at full resolution">
+            <img src="assets/method.png?v=paper-20261211" width="2521" height="815" loading="lazy" decoding="async" alt="L³ processes a query and posed reference images with a feed-forward reconstruction network, recovers metric scale from geometry and reference trajectories, and refines the query pose with structure-only BA and PnP.">
           </a>
           <figcaption>A feed-forward reconstruction backbone jointly predicts local geometry and camera poses. Two-source metric scale recovery initializes the global query pose; structure-only bundle adjustment and 2D–3D matching then enable PnP refinement.</figcaption>
         </figure>
@@ -90,13 +94,71 @@
 
     <section id="qualitative" class="section" aria-labelledby="qualitative-heading">
       <div class="container">
-        <h2 id="qualitative-heading">Qualitative Results</h2>
-        <figure class="qualitative-figure">
-          <a class="figure-link" href="assets/qualitative.png" target="_blank" rel="noopener noreferrer" aria-label="Open the qualitative localization comparison at full resolution">
-            <img src="assets/qualitative.png" width="1740" height="2246" loading="lazy" decoding="async" alt="Localization error comparisons for ACE, ACE plus GS-CPR, and L³ on StMarysChurch and Office2_5b. Each scene shows dense references above and a sparse gallery of 30 references below, with position errors on trajectories and rotation errors in bars. L³ shows fewer large position and rotation errors in both sparse-reference examples.">
-          </a>
-          <figcaption>Position errors are colored on camera trajectories, and rotation errors are shown in the bars below. StMarysChurch (Cambridge Landmarks) and Office2_5b (12Scenes) each compare dense references (top) with sparse references (bottom, N = 30).</figcaption>
-        </figure>
+        <h2 id="qualitative-heading">Explore Our Localization Results</h2>
+        <div class="scene-viewer" id="scene-viewer" aria-busy="true">
+          <nav class="scene-list" aria-label="Choose a scene">
+            <button type="button" class="scene-card" data-scene="stmarys-church" data-label="Cambridge/StMarysChurch" aria-label="Show Cambridge/StMarysChurch" aria-pressed="true" disabled>
+              <img src="assets/scenes/stmarys-church-thumb.png" width="854" height="480" loading="lazy" alt="">
+              <span class="scene-name">Cambridge/<wbr><span class="scene-title">St<wbr>Marys<wbr>Church</span></span>
+            </button>
+            <button type="button" class="scene-card" data-scene="shop-facade" data-label="Cambridge/ShopFacade" aria-label="Show Cambridge/ShopFacade" aria-pressed="false" disabled>
+              <img src="assets/scenes/shop-facade-thumb.png" width="854" height="480" loading="lazy" alt="">
+              <span class="scene-name">Cambridge/<wbr><span class="scene-title">Shop<wbr>Facade</span></span>
+            </button>
+            <button type="button" class="scene-card" data-scene="chess" data-label="7Scenes/Chess" aria-label="Show 7Scenes/Chess" aria-pressed="false" disabled>
+              <img src="assets/scenes/chess-thumb.png" width="640" height="480" loading="lazy" alt="">
+              <span class="scene-name">7Scenes/<wbr>Chess</span>
+            </button>
+            <button type="button" class="scene-card" data-scene="redkitchen" data-label="7Scenes/RedKitchen" aria-label="Show 7Scenes/RedKitchen" aria-pressed="false" disabled>
+              <img src="assets/scenes/redkitchen-thumb.png" width="640" height="480" loading="lazy" alt="">
+              <span class="scene-name">7Scenes/<wbr><span class="scene-title">Red<wbr>Kitchen</span></span>
+            </button>
+            <button type="button" class="scene-card" data-scene="office2-5b" data-label="12Scenes/Office2_5b" aria-label="Show 12Scenes/Office2_5b" aria-pressed="false" disabled>
+              <img src="assets/scenes/office2-5b-thumb.jpg" width="1296" height="968" loading="lazy" alt="">
+              <span class="scene-name">12Scenes/<wbr>Office2_5b</span>
+            </button>
+            <button type="button" class="scene-card" data-scene="apt1-kitchen" data-label="12Scenes/Apt1_Kitchen" aria-label="Show 12Scenes/Apt1_Kitchen" aria-pressed="false" disabled>
+              <img src="assets/scenes/apt1-kitchen-thumb.jpg" width="1296" height="968" loading="lazy" alt="">
+              <span class="scene-name">12Scenes/<wbr><span class="scene-title">Apt1_<wbr>Kitchen</span></span>
+            </button>
+          </nav>
+          <div class="viewer-main">
+            <div class="viewer-plot">
+              <div class="viewer-stage" data-stage>
+                <div class="viewer-overlay" data-overlay role="status" hidden>
+                  <span data-status></span>
+                  <button type="button" class="viewer-button" data-retry hidden>Retry</button>
+                </div>
+                <div class="camera-details" data-details hidden aria-live="polite" aria-atomic="true">
+                  <div class="camera-details-heading"><strong data-query-index>Camera</strong><button type="button" data-clear-selection aria-label="Close camera details">×</button></div>
+                  <div class="selected-error"><span>Position</span><strong data-position-error>—</strong></div>
+                  <div class="selected-error"><span>Rotation</span><strong data-rotation-error>—</strong></div>
+                </div>
+              </div>
+              <div class="position-key" aria-label="Position error color scale">
+                <div class="position-axis">
+                  <div class="position-gradient" aria-hidden="true"></div>
+                  <span class="position-tick position-tick-max" data-position-max>—</span>
+                  <span class="position-tick position-tick-mid" data-position-mid>—</span>
+                  <span class="position-tick position-tick-min">0</span>
+                </div>
+                <span class="position-label" data-position-label>Position error (m)</span>
+              </div>
+            </div>
+            <div class="rotation-panel">
+              <div class="rotation-heading">
+                <h3>Rotation error</h3>
+                <div class="rotation-key"><span>0°</span><span class="rotation-gradient" aria-hidden="true"></span><span data-rotation-max>—</span></div>
+              </div>
+              <div class="rotation-strip" data-strip>
+                <canvas data-rotation-canvas role="img" aria-label="Rotation error per query camera; the camera selected in 3D is marked on this strip"></canvas>
+                <span class="rotation-marker" data-marker hidden></span>
+              </div>
+              <div class="query-axis"><span>1</span><span>Camera index</span><span data-query-count>—</span></div>
+            </div>
+          </div>
+        </div>
+        <noscript><p>Enable JavaScript to explore the 3D point clouds and localization results.</p></noscript>
       </div>
     </section>
 

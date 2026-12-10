@@ -81,10 +81,12 @@ h1 {
 }
 
 .authors li { white-space: nowrap; }
+.authors a { color: inherit; text-decoration: underline; text-underline-offset: .16em; }
 .authors sup { margin-left: 3px; color: var(--muted); }
 .affiliations p { margin: 1px 0; font-size: 1.02rem; text-wrap: balance; }
 .affiliations sup { margin-right: 3px; }
 .corresponding { margin: 10px 0 0; font-size: .875rem; color: var(--muted); }
+.venue { margin: 16px 0 0; font-size: 1.375rem; font-weight: 650; line-height: 1.35; }
 
 .masthead {
   display: flex;
